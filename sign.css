@@ -1,0 +1,198 @@
+* {
+  box-sizing: border-box;
+  font-family: "Montserrat", "Roboto", "Arial";
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  height: 100vh;
+  height: 100svh;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  width: 90%;
+  min-width: 325px;
+  /* beyond this point, the container cannot shrink */
+  max-width: 800px;
+  /* beyond this point, the container cannot grow */
+  border-radius: 1rem;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.form-box {
+  margin: 0 auto;
+  padding-block: 2em;
+  width: min(600px, 90%);
+}
+
+.title {
+  text-align: center;
+}
+
+.form-box,
+.greeting-section {
+  flex: 1;
+  padding: 1em;
+}
+
+.title {
+  font-size: clamp(2rem, 2vw, 3rem);
+}
+
+.input-box {
+  display: block;
+  margin-bottom: 1em;
+  padding-inline: 1.5em;
+  position: relative;
+  z-index: 2;
+}
+
+input[type="text"],
+input[type="password"] {
+  border: none;
+  outline: none;
+  border-radius: 5px;
+  background-color: rgba(211, 211, 211, 0.208);
+}
+
+/* targets the input fields with a type of text */
+
+.input-field {
+  padding-block: 0.5em;
+  padding-inline: 0.5em;
+  width: 100%;
+}
+
+.label-text {
+  position: absolute;
+}
+
+.username--label,
+.email--label,
+.password--label {
+  top: 0.5em;
+  left: 2.25em;
+  font-size: 0.875em;
+  color: #444;
+}
+
+.greeting-sign-up,
+.btn {
+  padding: 0.75em 2em;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.button-signin {
+  display: block;
+  text-align: center;
+}
+
+.btn--signup {
+  margin: 1.2em;
+  padding-inline: 3em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+
+.btn--signup:hover,
+.btn--greeting:hover {
+  transform: translateY(-0.05rem);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2)
+}
+
+.btn--signup:active,
+.btn--greeting:active {
+  transform: translateY(0);
+}
+
+.btn--greeting,
+.btn--signup {
+  background: #333;
+  color: white;
+}
+
+.btn--greeting {
+  background: transparent;
+  border: 1px solid #fff;
+}
+
+.greeting-section {
+  background-image: url(./image/japan.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding-block: 6.05em;
+  text-align: center;
+  color: white;
+  border-top-left-radius: 25%;
+  border-bottom-left-radius: 25%;
+  border-top-right-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+}
+
+.password_forgot {
+  display: block;
+  text-align: center;
+}
+
+.password_forgot a {
+  text-decoration: none;
+}
+
+.password_forgot a:hover {
+  text-decoration: underline;
+}
+
+.password_forgot a span {
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+@media (max-width: 773px) {
+
+  /*mobile breakpoint*/
+  .container {
+    flex-direction: column;
+    width: 40%;
+  }
+
+  .form-box,
+  .greeting-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .form-box {
+    padding: 1em;
+  }
+
+  .title {
+    margin-block: 0.7em;
+  }
+
+  .greeting-section {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 1rem;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 1rem;
+    padding-block: 1.5em;
+
+    >h1 {
+      margin: 0;
+    }
+  }
+}
